@@ -158,7 +158,8 @@ async function start() {
     }
   });
 
-  app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+  // Bind to 0.0.0.0 so the server is reachable from other devices on the LAN
+  app.listen(PORT, '0.0.0.0', () => console.log(`Server listening on port ${PORT}`));
 }
 
 start().catch(err => {

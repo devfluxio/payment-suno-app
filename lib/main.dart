@@ -106,9 +106,13 @@ class _HomePageState extends State<HomePage> {
 
     // polling fallback for non-web or if SSE not available
     _pollTimer = Timer.periodic(const Duration(seconds: 2), (_) async {
-      try {
-        final last = _history.isNotEmpty ? _history.first.createdAt.toIso8601String() : null;
-        final uri = Uri.parse('http://localhost:8080/api/transactions' + (last != null ? '?from=$last' : ''));
+  try {
+  final last = _history.isNotEmpty ? _history.first.createdAt.toIso8601String() : null;
+  // Allow overriding the backend host at build/run-time via --dart-define=BASE_URL
+  const dartDefined = String.fromEnvironment('BASE_URL', defaultValue: '');
+  final defaultHost = kIsWeb ? 'http://localhost:8081' : 'http://10.0.2.2:8081';
+  final host = dartDefined.isNotEmpty ? dartDefined : defaultHost;
+  final uri = Uri.parse('$host/api/transactions' + (last != null ? '?from=$last' : ''));
         final resp = await http.get(uri).timeout(const Duration(seconds: 4));
         if (resp.statusCode == 200) {
           final List<dynamic> arr = jsonDecode(resp.body) as List<dynamic>;
@@ -180,7 +184,9 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _submitToServer(Map<String, dynamic> payload) async {
     try {
-      final host = kIsWeb ? 'http://localhost:8080' : 'http://10.0.2.2:8080';
+      const dartDefined = String.fromEnvironment('BASE_URL', defaultValue: '');
+      final defaultHost = kIsWeb ? 'http://localhost:8081' : 'http://10.0.2.2:8081';
+      final host = dartDefined.isNotEmpty ? dartDefined : defaultHost;
       final uri = Uri.parse('$host/api/submit');
       final resp = await http.post(uri, headers: {'Content-Type': 'application/json'}, body: jsonEncode(payload)).timeout(const Duration(seconds: 8));
       if (resp.statusCode == 200) {
