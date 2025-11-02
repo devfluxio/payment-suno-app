@@ -1,0 +1,24 @@
+name: payment_suno
+description: A simple Flutter app demonstrating mock Google Pay permission and transaction retrieval.
+publish_to: 'none'
+version: 0.0.1
+environment:
+  sdk: '>=2.17.0 <3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  firebase_core: ^2.8.0
+  shared_preferences: ^2.1.0
+  http: ^0.13.6
+  flutter_tts: ^3.6.3
+  intl: ^0.18.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
